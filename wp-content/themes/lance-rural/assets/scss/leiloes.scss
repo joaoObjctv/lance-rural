@@ -99,6 +99,7 @@
                 border-radius: 8px;
                 display: flex;
                 justify-content: space-between;
+                margin-bottom: 40px;
                 padding: 8px 24px;
 
                 @media(max-width: 768px) {
@@ -148,9 +149,8 @@
             }
 
             .socialShare {
-                @media(max-width: 768px) {
-                    margin-bottom: 0;
-                }
+                margin-bottom: 0;
+
                 &__media{
                     a {
                         padding: 8px 35px;
@@ -171,6 +171,12 @@
             @media(max-width: 768px) {
                 height: 220px;
                 object-fit: cover;
+            }
+        }
+
+        .socialShare {
+            p {
+                margin-bottom: 15px;
             }
         }
     }

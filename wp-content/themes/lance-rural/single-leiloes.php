@@ -92,7 +92,7 @@
                             <p><img src="https://lancerural.com.br/wp-content/uploads/2020/01/hour-icon.svg" height="18" alt=""/> <?= $horaFim; ?></p>        
                         </div>
                     </div>
-                    <?php get_template_part( 'components/content', 'social-share' ); ?>
+                    <?php get_template_part( 'components/content', 'social-share', array('titulo' =>  get_the_title(), 'slug' => $postSlug) ); ?>
                 </div>
                 <img src="<?= get_the_post_thumbnail_url($post->ID, 'full'); ?>" alt="<?= get_the_title($post->ID); ?>">
             </div>
@@ -118,7 +118,7 @@
                             <p><img src="https://lancerural.com.br/wp-content/uploads/2020/01/hour-icon.svg" height="18" alt=""/> <?= $horaFim; ?></p>        
                         </div>
                     </div>
-                    <?php get_template_part( 'components/content', 'social-share' ); ?>
+                     <?php get_template_part( 'components/content', 'social-share', array('titulo'=>  get_the_title(), 'slug' => $postSlug) ); ?>
                 </div>
                 <img src="<?= get_the_post_thumbnail_url($post->ID, 'full'); ?>" alt="<?= get_the_title($post->ID); ?>">
             </div>

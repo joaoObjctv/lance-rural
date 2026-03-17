@@ -31,6 +31,10 @@ get_header(); ?>
 <?php get_template_part( 'components/content', 'slider-auction' ); ?>
 
 <div class="page-agenda">
+    <div class="agenda-loading" id="agenda-loading">
+        <div class="agenda-spinner"></div>
+    </div>
+
     <section class="schedulePage">
         <div class="container">
             <h2 class="title">Agenda de Leilões</h2>
@@ -75,6 +79,16 @@ get_header(); ?>
         const btnPrev = document.querySelector('.cal-prev');
         const btnNext = document.querySelector('.cal-next');
 
+        const loading = document.getElementById('agenda-loading');
+
+        function showLoading() {
+            loading.classList.add('active');
+        }
+
+        function hideLoading() {
+            loading.classList.remove('active');
+        }
+
         const diasVisiveis = 7;
         let dataBase = new Date();
 
@@ -99,12 +113,15 @@ get_header(); ?>
                     ${diasSemana[data.getDay()]}
                 `;
 
-                li.addEventListener('click', () => {
+               li.addEventListener('click', async () => {
                     document.querySelectorAll('.scheduleFilter__list li')
                         .forEach(el => el.classList.remove('ativo'));
 
                     li.classList.add('ativo');
-                    carregarLeiloes(li.dataset.date);
+
+                    showLoading();
+                    await carregarLeiloes(li.dataset.date);
+                    hideLoading();
                 });
 
                 lista.appendChild(li);
@@ -122,21 +139,24 @@ get_header(); ?>
             HOJE - ${diasSemana[hoje.getDay()]}
         `;
 
-        btnHoje.addEventListener('click', (e) => {
+        btnHoje.addEventListener('click', async (e) => {
             e.preventDefault();
 
             document.querySelectorAll('.scheduleFilter__list li')
                 .forEach(el => el.classList.remove('ativo'));
-            carregarLeiloes(btnHoje.dataset.date);
+
+            showLoading();
+            await carregarLeiloes(btnHoje.dataset.date);
+            hideLoading();
         });
 
-        btnNext.addEventListener('click', () => {
-            dataBase.setDate(dataBase.getDate() + 1);
+        btnNext.addEventListener('click', async () => {
+             dataBase.setDate(dataBase.getDate() - 1);
             renderizar();
         });
 
-        btnPrev.addEventListener('click', () => {
-            dataBase.setDate(dataBase.getDate() - 1);
+        btnPrev.addEventListener('click', async () => {
+            dataBase.setDate(dataBase.getDate() + 1);
             renderizar();
         });
 
@@ -144,11 +164,32 @@ get_header(); ?>
         carregarLeiloes(formatarData(hoje));
     });
 
+    async function carregarLeiloes(data) {
+        try {
+            const response = await fetch(
+                `/wp-admin/admin-ajax.php?action=get_leiloes_by_date&date=${data}`,
+                {
+                    method: 'GET',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                }
+            );
 
-    function carregarLeiloes(data) {
-        fetch( `/wp-admin/admin-ajax.php?action=get_leiloes_by_date&date=${data}` )
-        .then(response => response.text())
-        .then(html => { document.getElementById('lista-leiloes').innerHTML = html; });
+            if (!response.ok) {
+                throw new Error('Erro na requisição');
+            }
+
+            const html = await response.text();
+
+            document.getElementById('lista-leiloes').innerHTML = html;
+
+        } catch (error) {
+            console.error('Erro ao carregar leilões:', error);
+
+            document.getElementById('lista-leiloes').innerHTML =
+                '<p class="erro">Erro ao carregar leilões. Tente novamente.</p>';
+        }
     }
 </script>
 

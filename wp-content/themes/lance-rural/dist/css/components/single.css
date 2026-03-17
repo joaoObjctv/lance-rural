@@ -55,7 +55,7 @@
   padding-top: 32px;
 }
 .single-post .articlePost .d-grid {
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 2fr 1fr;
 }
 @media (max-width: 992px) {
   .single-post .articlePost .d-grid {

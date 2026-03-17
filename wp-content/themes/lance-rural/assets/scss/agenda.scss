@@ -88,6 +88,7 @@
     padding: 8px;
 
     @media(max-width: 768px) {
+        border-radius: 20px;
         flex-direction: column;
     }
 
@@ -99,6 +100,10 @@
         justify-content: space-between;
         transition: transform 0.3s ease;
         list-style: none;
+
+        @media(max-width: 768px) {
+            flex-direction: column;
+        }
 
         li {
             background-color: #fff;
@@ -115,6 +120,10 @@
             padding: 8px 20px;
             text-align: center;
             text-transform: uppercase;
+
+            @media(max-width: 767px) {
+                min-width: 180px;
+            }
 
             &.ativo {
                 background-color: #6da621;
@@ -144,6 +153,10 @@
         border-radius: 0;
         cursor: pointer;
         padding: 10px 12px!important;
+
+        @media(max-width: 767px) {
+            transform: rotate(90deg);
+        }
     
         &:first-child {
             span {
@@ -165,6 +178,10 @@
     display: flex;
     width: 100%;
 
+    @media(max-width: 767px) {
+        flex-direction: column; 
+    }
+
     >p {
         border-right: 4px solid #F2F2F2;
         color: #8bc34a;
@@ -178,6 +195,11 @@
         padding-right: 16px;
         vertical-align: middle;
         text-transform: uppercase;
+
+        
+        @media(max-width: 767px) {
+            margin: 0 0 10px 0;
+        }
 
         span {
             display: flex;
@@ -193,6 +215,10 @@
                 top: 0;
                 height: 38px;
                 width: 4px;
+
+                @media(max-width: 767px) {
+                    content: none;
+                }
             }
         }
         
@@ -200,6 +226,51 @@
             display: block;
             height: 18px;
             width: 18px;
+        }
+    }
+}
+
+.agenda-loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: rgba(0,0,0, 0.7);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .2s ease;
+    z-index: 999;
+    height: 100%;
+    width: 100%;
+}
+
+.agenda-loading.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.agenda-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #ddd;
+    border-top: 4px solid #000;
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+}
+ 
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.page-template-page-agenda {
+    .cardLeilao__info p span {    
+        @media(max-width: 767px) {
+            margin-left: 0;
+            border-left: 0 ;
+            padding-left: 0;
         }
     }
 }

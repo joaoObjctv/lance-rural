@@ -1,4 +1,6 @@
 <?php
+    // $clientId = '83f3c6a7404c453eae48b44123ceff49';
+    // $clientSecret = 'a14384527a4548e79fa3a2fbb7ff81f7';    
     $clientId = '83f3c6a7404c453eae48b44123ceff49';
     $clientSecret = 'a14384527a4548e79fa3a2fbb7ff81f7';
     $showId = '3B8kUwZ2i2NNNwNie4TTJ1';

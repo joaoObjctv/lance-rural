@@ -53,8 +53,10 @@ function getSpotifyAccessToken($clientId, $clientSecret) {
 function getLastEpisodes($showId, $accessToken, $limit = 3) {
     $url = "https://api.spotify.com/v1/shows/{$showId}/episodes?limit={$limit}";
 
+    
+
     $headers = [
-        "Authorization: Bearer {$accessToken}"
+        "Authorization: Bearer BQDm8nQn04erdbM_AbIpmPhb9BVIDjhLTvESv1iQv8vXEmpDvsZcB2-3XBluCq0qUcQsRp9jaJnp2zabKnlOXIOEneUZKznP_s5Ct2ooPe8PfRoaUYu65jf4c9K5M6MaFY3RD7CAK8uFiiBUs_8R3q4-A2REcWkVei2sKcKmYzCLf-CxFWjP2C_t6sQk9s_QJxRhnsQOOup8jcWgkUeaYoF1hU2eXveHN8jwtq4X5bQAPzPb1kZoRBNZlzvXRx3vZmUOrSBl9phuxB2ji2wCFc7jIK-TwaNrju9wRJQONwVUZP3kTbqgFfYVb-cERRpS3ew8-A"
     ];
 
     $ch = curl_init();
